@@ -1,0 +1,32 @@
+{
+  "name": "workspace-widget",
+  "productName": "Workspace",
+  "version": "0.2.0",
+  "description": "Workspace chat client",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.workspace.client",
+    "productName": "Workspace",
+    "icon": "build/icon.png",
+    "files": ["main.js", "preload.js", "config.js", "app/**/*", "build/icon.png"],
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "category": "public.app-category.productivity",
+      "extendInfo": { "NSAppleEventsUsageDescription": "Spotify 앱의 재생을 제어하기 위해 필요해요." }
+    },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": { "oneClick": true, "perMachine": false },
+    "artifactName": "${productName}-${version}-${os}.${ext}",
+    "publish": { "provider": "github", "releaseType": "release" }
+  }
+}
