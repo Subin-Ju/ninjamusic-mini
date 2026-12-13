@@ -259,6 +259,8 @@ ipcMain.handle('state:get', () => {
   };
 });
 ipcMain.handle('state:set', (_e, appState) => { writeState({ app: appState }); return true; });
+// 창을 닫을 때 마지막 상태를 바로 저장 (동기)
+ipcMain.on('state:setSync', (e, appState) => { try { writeState({ app: appState }); } catch { /* 무시 */ } e.returnValue = true; });
 ipcMain.handle('mode:set', (_e, m) => { setMode(m); return mode; });
 ipcMain.handle('win', (_e, action) => {
   if (!win) return;
@@ -282,6 +284,15 @@ ipcMain.handle('yt:oembed', async (_e, videoUrl) => {
     if (!r.ok) return null;
     const j = await r.json();
     return { title: j.title, author: j.author_name };
+  } catch { return null; }
+});
+// Spotify 링크 제목·커버 (로그인 없이 쓰는 공개 oEmbed)
+ipcMain.handle('sp:oembed', async (_e, url) => {
+  try {
+    const r = await fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(url));
+    if (!r.ok) return null;
+    const j = await r.json();
+    return { title: j.title, thumbnail: j.thumbnail_url };
   } catch { return null; }
 });
 ipcMain.handle('yt:search', async (_e, q) => {

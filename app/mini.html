@@ -82,7 +82,7 @@
   </div>
 
 <script>
-  const desk = window.desk || null;
+  const bridge = window.desk || null;
   const $ = (id) => document.getElementById(id);
 
   // 테마: 'auto'(시스템 따라감) / 'light' / 'dark'
@@ -105,14 +105,14 @@
     $('toggle').title = now.playing ? '일시정지' : '재생';
   }
 
-  const send = (cmd) => desk && desk.control(cmd);
+  const send = (cmd) => bridge && bridge.control(cmd);
   $('prev').onclick = () => send('prev');
   $('next').onclick = () => send('next');
   $('toggle').onclick = () => send('toggle-play');
   $('more').onclick = () => send('expand');
   $('close').onclick = () => send('close');
 
-  if (desk) { desk.onNow(render); desk.getNow().then(render); }
+  if (bridge) { bridge.onNow(render); bridge.getNow().then(render); }
   else render({ appName: 'Workspace', playing: true, theme: new URLSearchParams(location.search).get('theme') || 'auto' }); // 브라우저 미리보기
 </script>
 </body>

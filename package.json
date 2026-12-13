@@ -1,7 +1,7 @@
 {
   "name": "workspace-widget",
   "productName": "Workspace",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Workspace chat client",
   "main": "main.js",
   "scripts": {
