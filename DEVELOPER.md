@@ -12,15 +12,12 @@
 
 `package.json`의 `productName`도 `APP_NAME`과 같게 바꿔 주세요. 설치 파일 이름과 앱 이름이 여기서 정해져요.
 
-## 2. 설치 파일 만들기 (자동)
+## 2. 새 버전 내기 (설치 파일 자동 생성)
 
-1. 이 폴더를 GitHub 저장소에 올려요.
-2. 버전 태그를 푸시해요.
-   ```bash
-   git tag v0.2.0 && git push origin v0.2.0
-   ```
-3. GitHub Actions가 맥(`.dmg`, Intel·Apple Silicon 공용)과 윈도우(`.exe`) 설치 파일을 만들어 Releases에 올려요. 10분쯤 걸려요.
-4. 사용자에게는 Releases 링크만 보내면 돼요.
+1. 코드를 고친 뒤 `package.json`의 `"version"`을 올려요 (예: `0.2.2` → `0.2.3`).
+2. GitHub 저장소의 **Actions → release → Run workflow**를 눌러요.
+3. 버전 태그(`v0.2.3`)가 자동으로 만들어지고, 맥 `.dmg`·윈도우 `.exe`가 Releases에 올라가요. 5분쯤 걸려요.
+4. 사용자에게는 `Releases → latest` 링크만 보내면 돼요.
 
 로컬에서 직접 실행하려면 `npm install` → `npm start`를 실행해요.
 
