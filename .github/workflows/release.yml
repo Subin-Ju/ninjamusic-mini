@@ -1,4 +1,6 @@
-# 태그(v0.2.0 등)를 올리면 맥·윈도우 설치 파일을 자동으로 만들어 GitHub Releases에 올림
+# 설치 파일(맥 .dmg, 윈도우 .exe)을 만들어 GitHub Releases에 올림
+# 실행 방법 ① Actions → release → Run workflow (package.json 버전으로 태그를 자동으로 만듦)
+#          ② 버전 태그(v0.2.2 등)를 푸시
 name: release
 on:
   push:
@@ -9,7 +11,23 @@ permissions:
   contents: write
 
 jobs:
+  tag:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: package.json 버전으로 태그 만들기
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          if git ls-remote --exit-code --tags origin "refs/tags/$V" >/dev/null; then
+            echo "$V 태그가 이미 있어요"
+          else
+            git tag "$V" && git push origin "$V"
+          fi
+
   build:
+    needs: tag
+    if: always() && (needs.tag.result == 'success' || needs.tag.result == 'skipped')
     strategy:
       matrix:
         os: [macos-latest, windows-latest]
